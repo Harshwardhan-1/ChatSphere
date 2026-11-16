@@ -13,7 +13,7 @@ export const registerRateLimiter=rateLimit({
         const retryAfter=Math.ceil(((req as any).rateLimit.resetTime.getTime()-Date.now())/1000);
         return res.status(429).json({
             success:false,
-            message:`Too many request.Try again after ${retryAfter} minute`,
+            message:`Too many request.Try again after ${retryAfter} seconds`,
         });
     },
 });
