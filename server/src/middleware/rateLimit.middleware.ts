@@ -35,6 +35,6 @@ export const loginRateLimiter=rateLimit({
         return res.status(429).json({
             success:false,
             message:`Too many login attempts. Try again after ${retryAfter} seconds`,
-        });
+        });  
     },
 });
