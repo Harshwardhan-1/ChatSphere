@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 
 
 export const registerRateLimiter=rateLimit({
-    windowMs:60*1000,
+    windowMs:20*1000,
     limit:20,
     //we can show this to user in real time on frontend how many request are left if we want
     standardHeaders:"draft-8",
@@ -24,8 +24,8 @@ export const registerRateLimiter=rateLimit({
 
 
 export const loginRateLimiter=rateLimit({
-    windowMs:60*1000,
-    limit:5,
+    windowMs:20*1000,
+    limit:10,
     //info
     standardHeaders:"draft-8",
     //this is old format stop 
