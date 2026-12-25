@@ -1,6 +1,7 @@
-import { Routes, Route, Outlet } from 'react-router-dom';
-import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { socket } from './utils/socket';
+import axiosInstance from './services/axiosInstance';
 import { Stories } from './components/Stories/stories';
 import { GroupChat } from './pages/Chat/groupChatPage';
 import { ChannelChat } from './pages/Chat/channelChat';
@@ -30,6 +31,25 @@ const LoadingScreen = () => (
     <p className="ap-loading-text">Loading...</p>
   </div>
 );
+
+// Logged-in user ko home/login/signup se seedha chat pe bhejta hai
+const PublicRoute = () => {
+  const [status, setStatus] = useState<'checking' | 'loggedIn' | 'guest'>(
+    () => (localStorage.getItem("accessToken") ? 'checking' : 'guest')
+  );
+
+  useEffect(() => {
+    if (!localStorage.getItem("accessToken")) return;
+    axiosInstance
+      .get("/auth/me")
+      .then(() => setStatus('loggedIn'))
+      .catch(() => setStatus('guest'));
+  }, []);
+
+  if (status === 'checking') return <LoadingScreen />;
+  if (status === 'loggedIn') return <Navigate to="/chat" replace />;
+  return <Outlet />;
+};
 
 const CallLayout = () => {
   const { userData } = ShowAllUser();
@@ -73,9 +93,11 @@ function App() {
     <>
       <Suspense fallback={<LoadingScreen />}>
         <Routes>
-          <Route path='/signup' element={<RegisterPage />} />
-          <Route path='/login' element={<Login />} />
-          <Route path='/' element={<HomePage />} />
+          <Route element={<PublicRoute />}>
+            <Route path='/signup' element={<RegisterPage />} />
+            <Route path='/login' element={<Login />} />
+            <Route path='/' element={<HomePage />} />
+          </Route>
           <Route element={<CallLayout />}>
             <Route path='/chat' element={<ChatLayout />} />
             <Route path='/story' element={<Stories />} />
