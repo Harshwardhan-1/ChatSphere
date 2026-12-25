@@ -414,6 +414,7 @@ const ChatPage = ({ data, data2 }: Props) => {
       }
       clearChat({senderId:data2.loginUserId,receiverId:data._id});
       setSelectChange('');
+      console.log(selectChange);
     }
     if(value==="disappearing message"){
       setActiveOption("disappearing");

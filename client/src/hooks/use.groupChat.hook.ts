@@ -17,6 +17,7 @@ export  function groupChatHook(senderId:string){
     const [allGroupsList,setAllGroupsList]=useState<any[]>([]);
     const [messages,setMessages]=useState<any[]>([]);
     const [groupId,setGroupIdState]=useState("");
+    console.log(groupId,"");
 
 
        const groupIdRef = useRef("");

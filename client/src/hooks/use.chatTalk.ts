@@ -226,6 +226,7 @@ const handleUpdatePinMessage=(message:Message)=>{
         socket.on("real_time_docs_isSeen",handleIsSeen);
         socket.on("isSendDocs",handleIsSend);
         socket.on("chat_cleared",(data:{senderId:string,receiverId:string})=>{
+            console.log(data);
             loadMessage();
         });
         return()=>{

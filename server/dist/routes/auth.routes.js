@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.authRouter = void 0;
+const express_1 = require("express");
+exports.authRouter = (0, express_1.Router)();
+const auth_validator_1 = require("../validators/auth.validator");
+const validation_middleware_1 = require("../middleware/validation.middleware");
+const auth_controller_1 = require("../controllers/auth.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const rateLimit_middleware_1 = require("../middleware/rateLimit.middleware");
+exports.authRouter.post("/register", rateLimit_middleware_1.registerRateLimiter, (0, validation_middleware_1.validate)(auth_validator_1.signupschema), auth_controller_1.register);
+exports.authRouter.post("/login", rateLimit_middleware_1.loginRateLimiter, (0, validation_middleware_1.validate)(auth_validator_1.signinschema), auth_controller_1.login);
+exports.authRouter.post("/google", auth_controller_1.googleLogin);
+exports.authRouter.post("/logout", auth_middleware_1.isUserLoggedIn, auth_controller_1.logout);
+exports.authRouter.get("/username-availability/:userName", auth_controller_1.userNameAvailability);
+exports.authRouter.get("/me", auth_middleware_1.isUserLoggedIn, auth_controller_1.me);
+exports.authRouter.post("/refresh-token", auth_controller_1.refreshTokenHandler);

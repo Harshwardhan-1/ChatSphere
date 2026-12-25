@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.chatpageRoutes = void 0;
+const express_1 = require("express");
+exports.chatpageRoutes = (0, express_1.Router)();
+const auth_controller_1 = require("../controllers/auth.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const chat_controller_1 = require("../controllers/chat.controller");
+exports.chatpageRoutes.get("/alluser", auth_middleware_1.isUserLoggedIn, auth_controller_1.allUsers);
+exports.chatpageRoutes.post("/prevChat", auth_middleware_1.isUserLoggedIn, chat_controller_1.prevChat);

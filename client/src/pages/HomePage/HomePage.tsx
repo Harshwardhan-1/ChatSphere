@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { env } from "../../configs/env.config";
 import InteractiveRobot from "../../components/HomePageAnimation/animation";
 import ThemeToggle from "../../components/ThemeToggle/ThemeToggle";
 import "./HomePage.css";

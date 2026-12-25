@@ -37,6 +37,7 @@ export function ForwardModal({
     const [selectedTargets, setSelectedTargets] = useState<Target[]>([]);
 
     const [memberGroupIds, setMemberGroupIds] = useState<Set<string> | null>(null);
+    console.log(memberGroupIds);
 
     useEffect(() => {
     if (!senderId) return;

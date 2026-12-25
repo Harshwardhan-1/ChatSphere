@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fileuploadRouter = void 0;
+const express_1 = require("express");
+exports.fileuploadRouter = (0, express_1.Router)();
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const file_controller_1 = require("../controllers/file.controller");
+const multer_middleware_1 = require("../middleware/multer.middleware");
+const group_settings_middleware_1 = require("../middleware/group.settings.middleware");
+exports.fileuploadRouter.post("/upload", auth_middleware_1.isUserLoggedIn, multer_middleware_1.upload.single("file"), file_controller_1.fileupload);
+exports.fileuploadRouter.post("/groupImage", auth_middleware_1.isUserLoggedIn, group_settings_middleware_1.profileSettings.single("file"), file_controller_1.fileupload);

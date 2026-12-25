@@ -234,6 +234,7 @@ export function GroupProfile({onBack,_id,senderId,GroupName,GroupImage,leavesThe
     const [removePermission,setRemovePermission]=useState<boolean>(false);
     const [groupCreatorId,setGroupCreatorId]=useState<string>("");
     const [updatedAdmins,setUpdatedAdmins]=useState<any[]>([]);
+    console.log(updatedAdmins);
     const [showQr,setShowQr]=useState<string | null>(null);
 
 
