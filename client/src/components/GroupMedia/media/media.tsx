@@ -4,7 +4,7 @@ import {useState} from 'react';
 import { showMessage } from "../../../utils/messageToast";
 import { env } from "../../../configs/env.config";
 import "../../ChatMedia/docs/docs.css";
-import "../groupmMedia.css";
+import "../GroupMedia.css";
 
 interface prop{
     onBack:()=>void,

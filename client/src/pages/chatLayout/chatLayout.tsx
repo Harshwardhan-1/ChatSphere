@@ -3,7 +3,7 @@ import ChatListPage from "../ChatList/ChatListPage";
 import ChatPage from "../Chat/chatPage";
 import { ShowAllUser } from "../../hooks/usechat.hooks";
 import { CallProvider } from "../../components/CallProvider/CallProvider";
-import "./ChatLayout.css";
+import "./chatLayout.css";
 
 interface User {
   _id:string;
