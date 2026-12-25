@@ -244,7 +244,7 @@ const RegisterPage = () => {
       <header className="wp-auth__header wp-container">
         <Link to="/" className="wp-auth__brand">
           <img src="/WhatsApp.svg" alt="" className="wp-auth__brand-logo" />
-          <span>WhatsApp</span>
+          <span>ChatSphere</span>
         </Link>
         <ThemeToggle />
       </header>

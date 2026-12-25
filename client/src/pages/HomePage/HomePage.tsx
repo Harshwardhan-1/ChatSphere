@@ -203,7 +203,7 @@ const HomePage = () => {
       <header className="wp-home__header wp-container">
         <div className="wp-home__brand">
           <img src={LOGO_URL} alt="" className="wp-home__brand-logo" />
-          <span className="wp-home__brand-name">WhatsApp</span>
+          <span className="wp-home__brand-name">ChatSphere</span>
         </div>
         <div className="wp-home__actions">
           <ThemeToggle />
