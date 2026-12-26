@@ -1605,6 +1605,29 @@
   cursor: pointer;
 }
 
+
+.group-chat .message:hover .wa-menu,
+.group-chat .message .wa-menu.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.group-chat .message .wa-menu .wa-menu-btn {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+  background: var(--gc-surface) !important;
+  color: var(--gc-text) !important;
+}
+
+
+.group-chat[data-theme] .message.message.poll-message-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
 @media (max-width: 768px) {
   .group-chat .group-list {
     width: 100%;

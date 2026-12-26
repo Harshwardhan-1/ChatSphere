@@ -26,8 +26,8 @@ import {
     EyeOff,
     Trash2,
     FileText,
-    Check,
 } from "lucide-react";
+import "../../components/Poll/PollMessage.css";
 import "./ChannelChat.css";
 
 
@@ -675,48 +675,46 @@ const handlePollVote = (item: any, poll: any, optionId: string) => {
 
 const renderPollBody = (item: any) => {
     const poll = pollsById[item.message];
-    if (!poll) return <div className="channel-poll-hint">Loading poll…</div>;
+    if (!poll) return <div className="poll-card poll-loading">Loading poll...</div>;
 
-    const multi = !!poll.canSelectMultiple;
     const options: any[] = poll.options || [];
-
-    const voterSet = new Set<string>();
-    options.forEach((o: any) => (o.peoplesId || []).forEach((id: any) => voterSet.add(id.toString())));
-    const totalVoters = voterSet.size;
+    const totalVotes = options.reduce((sum: number, o: any) => sum + (o.peoplesId?.length || 0), 0);
 
     return (
-        <div className="channel-poll">
-            <div className="channel-poll-title">{poll.title}</div>
-            <div className="channel-poll-hint">{multi ? "Select one or more" : "Select one"}</div>
+        <div className="poll-card">
+            <div className="poll-header">
+                <span className="poll-icon">📊</span>
+                <span className="poll-title">{poll.title}</span>
+            </div>
+            <div className="poll-subtext">
+                {poll.canSelectMultiple ? "Select one or more" : "Select one"}
+            </div>
 
-            {options.map((o: any) => {
-                const count = (o.peoplesId || []).length;
-                const voted = (o.peoplesId || []).some((id: any) => id.toString() === senderId?.toString());
-                const pct = totalVoters ? Math.round((count / totalVoters) * 100) : 0;
-                return (
-                    <button
-                        key={o._id}
-                        type="button"
-                        disabled={isChannelDeleted}
-                        className={`channel-poll-option${voted ? " channel-poll-option--voted" : ""}`}
-                        onClick={(e) => { e.stopPropagation(); handlePollVote(item, poll, o._id); }}
-                    >
-                        <div className="channel-poll-option-row">
-                            <span className={`channel-poll-check${multi ? " channel-poll-check--multi" : ""}`}>
-                                {voted && <Check size={12} />}
-                            </span>
-                            <span className="channel-poll-option-text">{o.msg}</span>
-                            <span className="channel-poll-option-count">{count}</span>
-                        </div>
-                        <div className="channel-poll-bar">
-                            <div className="channel-poll-bar-fill" style={{ width: `${pct}%` }} />
-                        </div>
-                    </button>
-                );
-            })}
+            <div className="poll-options">
+                {options.map((o: any) => {
+                    const ids: any[] = o.peoplesId || [];
+                    const percent = totalVotes > 0 ? Math.round((ids.length / totalVotes) * 100) : 0;
+                    const hasVoted = ids.some((id: any) => id?.toString() === senderId?.toString());
 
-            <div className="channel-poll-footer">
-                {totalVoters} vote{totalVoters !== 1 ? "s" : ""}
+                    return (
+                        <div
+                            key={o._id}
+                            className={`poll-option${hasVoted ? " poll-option-selected" : ""}`}
+                            onClick={(e) => { e.stopPropagation(); handlePollVote(item, poll, o._id); }}
+                        >
+                            <div className="poll-option-bar" style={{ width: `${percent}%` }} />
+                            <div className="poll-option-content">
+                                <span className="poll-option-check">{hasVoted ? "●" : "○"}</span>
+                                <span className="poll-option-text">{o.msg}</span>
+                                <span className="poll-option-percent">{percent}%</span>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+
+            <div className="poll-footer">
+                <span>{totalVotes} vote{totalVotes !== 1 ? "s" : ""}</span>
             </div>
         </div>
     );

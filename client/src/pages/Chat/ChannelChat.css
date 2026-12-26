@@ -1321,3 +1321,31 @@
     background: transparent !important;
     accent-color: var(--gc-primary);
 }
+
+
+
+.channel-chat-page[data-theme] .message.message.poll-bubble {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+
+.channel-chat-page .message:hover .wa-menu,
+.channel-chat-page .message .wa-menu.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.channel-chat-page .message .wa-menu .wa-menu-btn {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+  background: var(--gc-surface) !important;
+  color: var(--gc-text) !important;
+}
+
+.channel-chat-page .message:not(:has(.wa-menu.open)) .poll-card {
+  position: relative;
+  z-index: 40;
+}
