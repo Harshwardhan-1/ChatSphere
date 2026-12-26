@@ -75,7 +75,8 @@ const fileColor = (ext: string): string =>
     ZIP: "#7d8a93", RAR: "#7d8a93",
   } as Record<string, string>)[ext] || "#667781";
 
-const fileSize = (kb: any, mb: any) => (Number(mb) >= 1 ? `${mb} MB` : `${kb} KB`);
+const fileSize = (kb: any, mb: any) =>
+  Number(mb) >= 1 ? `${Number(mb).toFixed(2)} MB` : `${Number(kb || 0).toFixed(2)} KB`;
 
 
 const ChatPage = ({ data, data2 }: Props) => {
