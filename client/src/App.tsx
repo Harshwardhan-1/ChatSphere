@@ -11,6 +11,7 @@ import { ChatWithAi } from './components/ChatWithAi/ChatWithAi';
 import { ShowAllUser } from './hooks/usechat.hooks';
 import { CallProvider } from './components/CallProvider/CallProvider';
 import { GroupCallProvider } from './hooks/use.group.call.hook';
+import NotFound from './pages/NotFound/NotFound';
 import "./App.css";
 
 const RegisterPage = lazy(() => import("./pages/Auth/signup"));
@@ -106,6 +107,7 @@ function App() {
             <Route path='/NearByChats' element={<NearByChat />} />
             <Route path='/docs' element={<Docs />} />
             <Route path='/AiChat' element={<ChatWithAi />} />
+            <Route path='*' element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

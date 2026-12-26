@@ -1,0 +1,22 @@
+.nf {
+  --nf-bg: #efeae2; --nf-card: #fff; --nf-text: #111b21; --nf-green: #008069;
+  position: fixed; inset: 0; box-sizing: border-box; padding: 24px;
+  display: grid; place-items: center; overflow: auto;
+  background: var(--nf-bg); color: var(--nf-text);
+}
+[data-theme="dark"] .nf {
+  --nf-bg: #0b141a; --nf-card: #202c33; --nf-text: #e9edef; --nf-green: #00a884;
+}
+.nf-card {
+  width: min(560px, 100%); box-sizing: border-box; padding: 56px 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+  background: var(--nf-card); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+}
+.nf-card h1 { margin: 0; font-size: clamp(80px, 20vw, 140px); line-height: 1; color: var(--nf-green); }
+.nf-card p { margin: 0; font-size: 20px; line-height: 1.5; }
+.nf-btn {
+  margin-top: 12px; padding: 16px 40px; border: 0; border-radius: 32px;
+  background: var(--nf-green); color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer;
+}
+.nf-btn:hover { filter: brightness(1.1); }
+.nf-btn:focus-visible { outline: 3px solid var(--nf-text); outline-offset: 3px; }
