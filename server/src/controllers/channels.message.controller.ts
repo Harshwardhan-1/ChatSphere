@@ -449,7 +449,7 @@ export const createChannelPole=async(data:
             const receiverSocketId=users[id];
             const active=activeChannels[id]===data.channelId.toString();
             if(receiverSocketId && active){
-                io.to(receiverSocketId).emit("channel_pole_created",(create));
+               io.to(receiverSocketId).emit("channel_poll_message", { msg, poll: create });
                 msg.seenBy.push(new mongoose.Types.ObjectId(id));
                 await msg.save();
                 await allPendingChannelMessage({senderId:id},socket)
@@ -458,7 +458,7 @@ export const createChannelPole=async(data:
                 io.to(receiverSocketId).emit("update_channel_chatlist",(lastMessage));
             }
         }
-        socket.emit("channel_pole_created",(create));
+        socket.emit("channel_poll_message", { msg, poll: create });
         socket.emit("update_channel_chatlist",(lastMessage));
         await allPendingChannelMessage({senderId:data.senderId},socket);
     }catch(err){
