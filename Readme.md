@@ -21,11 +21,11 @@ A full-stack, real-time chat application inspired by WhatsApp.
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React, TypeScript
+| Frontend | React, TypeScript, React Router |
 | Backend | Node.js, Express, TypeScript |
 | Database | MongoDB (Mongoose) |
 | Real-time | Socket.IO, WebRTC, LiveKit, Yjs |
-| Tools | Docker Compose, Jest |
+| Testing | Jest |
 
 ## Screenshots
 
@@ -107,25 +107,58 @@ ChatSphere/
 ├── assets/screenshot/   # README images
 ├── client/              # Frontend
 ├── server/              # Backend
-├── docker-compose.yml
 └── Readme.md
 ```
 
 ## Getting Started
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Harshwardhan-1/ChatSphere.git
 cd ChatSphere
 ```
 
-Add the required `.env` files in `client/` and `server/`.
+### Environment variables
 
+Create `client/.env`:
+
+```dotenv
+VITE_BACKEND_URL=http://localhost:5000
+VITE_LIVEKIT_URL=wss://your-project.livekit.cloud
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+```
+
+Create `server/.env`:
+
+```dotenv
+PORT=5000
+FRONTEND_URL=http://localhost:5173
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+JWT_REFRESH_SECRET=your_jwt_refresh_secret
+JWT_EXPIRES_IN=7d
+SALT_ROUND=12
+
+LIVEKIT_URL=wss://your-project.livekit.cloud
+LIVEKIT_API_KEY=your_livekit_api_key
+LIVEKIT_API_SECRET=your_livekit_api_secret
+
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+### Run the app
+
+Start the server:
 
 ```bash
 cd server && npm install && npm run dev
 ```
 
-In a second terminal:
+In a second terminal, start the client:
 
 ```bash
 cd client && npm install && npm run dev
