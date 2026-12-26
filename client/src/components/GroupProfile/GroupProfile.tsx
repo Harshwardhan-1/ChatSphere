@@ -421,12 +421,13 @@ if (showGroupSettings) {
 
 
 
-const handleQr=async()=>{
-    const response=await axiosInstance.get(`${env.backendUrl}/api/v1/${_id}`);
-    if(response.data.success){
-        setShowQr(response.data?.qrCode);
-    }
-}
+// const handleQr=async()=>{
+//     const response=await axiosInstance.get(`${env.backendUrl}/api/v1/${_id}`);
+//     if(response.data.success){
+//         setShowQr(response.data?.qrCode);
+//     }
+//     console.log(data);
+// }
 
     return(
         <div className="groupProfilePage">
@@ -474,7 +475,7 @@ const handleQr=async()=>{
     ⚙️ Group Settings
 </button>
 
-<button disabled={groupStatus || leavesTheGroup || !canAddMembers} onClick={handleQr}>Add Member Via Qr</button>
+{/* <button disabled={groupStatus || leavesTheGroup || !canAddMembers} onClick={handleQr}>Add Member Via Qr</button> */}
 
 {showQr && (
     <div className="qrModalOverlay" onClick={() => setShowQr(null)}>
