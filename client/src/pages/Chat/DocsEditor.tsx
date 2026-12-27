@@ -4,6 +4,7 @@ import { Download, FileText, Users, Sun, Moon } from "lucide-react";
 import { DocsRoomHook, LOCAL_ORIGIN, REMOTE_ORIGIN } from "../../hooks/use.docs.hooks";
 import type { DocsItem, DocsUser } from "../../hooks/use.docs.hooks";
 import { DocsChatPanel } from "../../components/DocsChatPanel/DocsChatPanel";
+import { socket } from "../../utils/socket";
 
 interface Props {
     senderId: string;
@@ -42,9 +43,28 @@ export function DocsEditor({ senderId, doc, users, theme, onToggleTheme }: Props
 
     const taRef = useRef<HTMLTextAreaElement>(null);
     const [showRequests, setShowRequests] = useState(false);
+    const [typingIds, setTypingIds] = useState<string[]>([]);
     const ytext = ydoc.getText("content");
 
     const getMemberName = (id: string) => users.find((u) => u._id === id)?.name || "Unknown";
+
+    useEffect(() => {
+        const timers = new Map<string, ReturnType<typeof setTimeout>>();
+        const onUpdate = (d: { docsId: string; senderId: string }) => {
+            if (d.docsId !== doc._id) return;
+            clearTimeout(timers.get(d.senderId));
+            timers.set(d.senderId, setTimeout(() => {
+                timers.delete(d.senderId);
+                setTypingIds([...timers.keys()]);
+            }, 1500));
+            setTypingIds([...timers.keys()]);
+        };
+        socket.on("docs_update", onUpdate);
+        return () => {
+            timers.forEach(clearTimeout);
+            socket.off("docs_update", onUpdate);
+        };
+    }, [doc._id]);
 
     useEffect(() => {
         const ta = taRef.current;
@@ -105,6 +125,10 @@ export function DocsEditor({ senderId, doc, users, theme, onToggleTheme }: Props
         notifyDownload();
     };
 
+    const typingText = typingIds.length
+        ? `${typingIds.map(getMemberName).join(", ")} ${typingIds.length === 1 ? "is" : "are"} editing...`
+        : "";
+
     const roleText = isCreator ? "You own this document" : canEdit ? "You can edit" : "View only";
 
     return (
@@ -113,7 +137,7 @@ export function DocsEditor({ senderId, doc, users, theme, onToggleTheme }: Props
                 <div className="de-icon"><FileText size={20} /></div>
                 <div className="de-title">
                     <h3>{doc.docsName}</h3>
-                    <span>{ready ? roleText : "Loading..."}</span>
+                    <span>{typingText || (ready ? roleText : "Loading...")}</span>
                 </div>
 
                 <div className="de-actions">
