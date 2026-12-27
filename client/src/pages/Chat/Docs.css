@@ -267,7 +267,6 @@
   text-align: center;
   color: var(--dc-text-muted);
   background: var(--dc-surface-alt);
-  border-bottom: 6px solid #00a884;
   font-size: 18px;
 }
 

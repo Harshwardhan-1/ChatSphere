@@ -4,7 +4,7 @@
 
 A full-stack, real-time chat application inspired by WhatsApp.
 
-**[Live Demo](https://chatsphere-orcin.vercel.app/)**
+**[Live Demo](https://chat-sphere-puce.vercel.app/)**
 
 </div>
 
@@ -50,8 +50,8 @@ Real-time messaging powered by Socket.IO.
 
 <table>
 <tr>
-<td align="center"><img src="assets/screenshot/chat1.png" alt="Chat" width="100%"/><br/><sub><b>Chat</b></sub></td>
-<td align="center"><img src="assets/screenshot/chat2.png" alt="Chat features" width="100%"/><br/><sub><b>Chat features</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshot/chat1.png" alt="Chat" width="100%"/><br/><sub><b>Chat</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshot/chat2.png" alt="Chat features" width="100%"/><br/><sub><b>Chat features</b></sub></td>
 </tr>
 </table>
 
@@ -61,8 +61,8 @@ Peer-to-peer calling built with WebRTC.
 
 <table>
 <tr>
-<td align="center"><img src="assets/screenshot/acceptCall.png" alt="Incoming call" width="100%"/><br/><sub><b>Incoming call</b></sub></td>
-<td align="center"><img src="assets/screenshot/inCall.png" alt="Ongoing call" width="100%"/><br/><sub><b>Ongoing call</b></sub></td>
+<td align="center" width="49%"><img src="assets/screenshot/acceptCall.png" alt="Incoming call" width="100%"/><br/><sub><b>Incoming call</b></sub></td>
+<td align="center" width="51%"><img src="assets/screenshot/inCall.png" alt="Ongoing call" width="100%"/><br/><sub><b>Ongoing call</b></sub></td>
 </tr>
 </table>
 

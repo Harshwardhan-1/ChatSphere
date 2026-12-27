@@ -235,7 +235,6 @@
   flex-direction: column;
   gap: 20px;
   background: var(--gc-surface-alt);
-  border-bottom: 6px solid #00a884;
 }
 
 .group-chat .whatsapp-screen img {
