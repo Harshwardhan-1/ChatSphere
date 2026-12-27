@@ -287,7 +287,7 @@ const RegisterPage = () => {
                     autoComplete="username"
                     value={userName}
                     style={{
-                      paddingRight: 38,
+                      paddingRight: usernameStatus === "checking" ? 38 : undefined,
                       ...(usernameStatus === "available"
                         ? { borderColor: "#16a34a" }
                         : usernameStatus === "unavailable" || usernameStatus === "invalid"

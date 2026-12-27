@@ -594,10 +594,12 @@ const handleRemoveReaction = (messageId: string, currentEmoji: string) => {
       </div>
 
       {/* NAYA CALL — call buttons */}
-      <div className="chatHeaderCallBtns">
-          <Phone size={20} className="callIconBtn" onClick={() => startCall(data._id, "audio")} />
-          <Video size={20} className="callIconBtn" onClick={() => startCall(data._id, "video")} />
-      </div>
+      {!isSelfChat && (
+  <div className="chatHeaderCallBtns">
+      <Phone size={20} className="callIconBtn" onClick={() => startCall(data._id, "audio")} />
+      <Video size={20} className="callIconBtn" onClick={() => startCall(data._id, "video")} />
+  </div>
+)}
 
           <div className="chatOptions">
         <button className="threeDotBtn"onClick={() => setShowMenu(prev => !prev)}>⋮</button>
