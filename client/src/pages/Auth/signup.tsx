@@ -478,7 +478,7 @@ const RegisterPage = () => {
 
           <p className="wp-auth__switch">
             Already have an account?{" "}
-            <Link to="/login" className="wp-auth__link">
+            <Link to="/" className="wp-auth__link">
               Login
             </Link>
           </p>

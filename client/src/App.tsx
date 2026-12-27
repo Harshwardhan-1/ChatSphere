@@ -16,22 +16,37 @@ import "./App.css";
 
 const RegisterPage = lazy(() => import("./pages/Auth/signup"));
 const Login = lazy(() => import("./pages/Auth/login"));
-const HomePage = lazy(() => import("./pages/HomePage/HomePage"));
+// const HomePage = lazy(() => import("./pages/HomePage/HomePage"));
 import ChatLayout from './pages/chatLayout/chatLayout';
 
-const LoadingScreen = () => (
-  <div className="ap-loading-container">
-    <div className="ap-loading-logo">
-      <svg width="72" height="72" viewBox="0 0 22 22" fill="none">
-        <rect className="logo-square sq-1" x="2" y="2" width="8" height="8" rx="5" fill="currentColor" />
-        <rect className="logo-square sq-2" x="12" y="2" width="8" height="8" rx="2" fill="currentColor" />
-        <rect className="logo-square sq-3" x="2" y="12" width="8" height="8" rx="2" fill="currentColor" />
-        <rect className="logo-square sq-4" x="12" y="12" width="8" height="8" rx="5" fill="currentColor" />
-      </svg>
+const LoadingScreen = () => {
+  const [isSlow, setIsSlow] = useState(false);
+
+  // 5 sec se zyada loading ho to message dikhao
+  useEffect(() => {
+    const timer = setTimeout(() => setIsSlow(true), 5000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="ap-loading-container">
+      <div className="ap-loading-logo">
+        <svg width="72" height="72" viewBox="0 0 22 22" fill="none">
+          <rect className="logo-square sq-1" x="2" y="2" width="8" height="8" rx="5" style={{ fill: "#128C7E" }} />
+          <rect className="logo-square sq-2" x="12" y="2" width="8" height="8" rx="2" style={{ fill: "#25D366" }} />
+          <rect className="logo-square sq-3" x="2" y="12" width="8" height="8" rx="2" style={{ fill: "#25D366" }} />
+          <rect className="logo-square sq-4" x="12" y="12" width="8" height="8" rx="5" style={{ fill: "#128C7E" }} />
+        </svg>
+      </div>
+      <p className="ap-loading-text">Loading...</p>
+      {isSlow && (
+        <p style={{ maxWidth: 320, padding: "0 16px", textAlign: "center", opacity: 0.7, fontSize: 14 }}>
+          This is taking a little longer than usual. The server may be waking up — please wait a moment.
+        </p>
+      )}
     </div>
-    <p className="ap-loading-text">Loading...</p>
-  </div>
-);
+  );
+};
 
 // Logged-in user ko home/login/signup se seedha chat pe bhejta hai
 const PublicRoute = () => {
@@ -96,8 +111,8 @@ function App() {
         <Routes>
           <Route element={<PublicRoute />}>
             <Route path='/signup' element={<RegisterPage />} />
-            <Route path='/login' element={<Login />} />
-            <Route path='/' element={<HomePage />} />
+            <Route path='/' element={<Login />} />
+            {/* <Route path='/' element={<HomePage />} /> */}
           </Route>
           <Route element={<CallLayout />}>
             <Route path='/chat' element={<ChatLayout />} />

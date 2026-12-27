@@ -9,8 +9,8 @@ export default function NotFound() {
       <div className="nf-card">
         <h1>404</h1>
         <p>Oops! The page you are looking for doesn't exist.</p>
-        <button className="nf-btn" onClick={() => navigate("/chat", { replace: true })}>
-          Back to chats
+        <button className="nf-btn" onClick={() => navigate("/", { replace: true })}>
+          Go back
         </button>
       </div>
     </main>
