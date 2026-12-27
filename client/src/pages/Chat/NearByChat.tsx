@@ -858,7 +858,7 @@ export function NearByChat() {
         <div className="community-chat-page" data-theme={theme}>
             <div className="community-list-column">
                 <div className="community-list-header">
-                    <h1>Nearby</h1>
+                    <h1>Nearby Communities</h1>
                     <div className="community-list-header-actions">
                         <button
                             type="button"
