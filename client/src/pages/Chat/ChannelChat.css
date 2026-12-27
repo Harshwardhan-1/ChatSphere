@@ -1226,9 +1226,7 @@
 .channel-chat-page .send-msg-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-/* ================= EMPTY STATE ================= */
+}/* ================= EMPTY STATE ================= */
 
 .channel-chat-page .channel-window-empty {
     width: 100%;
@@ -1237,25 +1235,23 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
     background: var(--gc-surface-alt);
     border-bottom: 6px solid #00a884;
     color: var(--gc-text-muted);
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .channel-chat-page .channel-window-empty img {
-    width: 96px;
-    height: 96px;
-    object-fit: contain;
-    opacity: 0.45;
+    width: 180px;
+    max-width: 60%;
+    height: auto;
+    opacity: 1;
 }
 
 .channel-chat-page .channel-window-empty p {
     margin: 0;
 }
-
-
 
 .channel-chat-page .message.poll-bubble { min-width: 260px; max-width: min(75%, 380px); }
 .channel-chat-page .channel-poll-title { font-weight: 600; font-size: 15px; word-break: break-word; }

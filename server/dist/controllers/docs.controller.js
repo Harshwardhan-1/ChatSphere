@@ -225,7 +225,7 @@ const updateDocs = (data, socket) => __awaiter(void 0, void 0, void 0, function*
         if (!ydoc)
             return;
         Y.applyUpdate(ydoc, new Uint8Array(data.update));
-        socket.to(`doc:${data.docsId}`).emit("docs_update", { docsId: data.docsId, update: data.update, });
+        socket.to(`doc:${data.docsId}`).emit("docs_update", { docsId: data.docsId, update: data.update, senderId: data.senderId });
         if (!timers[data.docsId]) {
             timers[data.docsId] = setTimeout(() => __awaiter(void 0, void 0, void 0, function* () {
                 delete timers[data.docsId];
@@ -341,8 +341,8 @@ const downloadDocsFile = (data, socket) => __awaiter(void 0, void 0, void 0, fun
         }
         const check = d.download.some((id) => id.toString() === data.senderId.toString());
         //only those person who are in edit and view can download this file
-        const isMember = d.editPermission.some((id) => id.toString() === data.senderId.toString() ||
-            d.viewPermission.some((id) => id.toString() === data.senderId.toString()));
+        const isMember = d.editPermission.some((id) => id.toString() === data.senderId.toString()) ||
+            d.viewPermission.some((id) => id.toString() === data.senderId.toString());
         if (!isMember) {
             throw new Error("don't have access to download this file");
         }

@@ -11,6 +11,7 @@ import { renderMessageWithLinks } from "../../utils/linkify/linkify";
 import axiosInstance from "../../services/axiosInstance";
 import { showApiError } from "../../utils/showApiError";
 import { CreatePollModal } from "../../components/Poll/CreatePollMode";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import {
     Sun,
     Moon,
@@ -1185,7 +1186,7 @@ const handleRemoveReaction = (msgId: string, currentEmoji: string) => {
                     </div>
                 ) :(
                     <div className="channel-window-empty">
-                        <img src="/WhatsApp.svg" alt="WhatsApp" />
+                    <img src={chatsphereIcon} alt="ChatSphere" />
                         <p>Select a channel to view it here</p>
                     </div>
                 )}

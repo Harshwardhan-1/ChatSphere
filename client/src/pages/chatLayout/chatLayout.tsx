@@ -3,6 +3,7 @@ import ChatListPage from "../ChatList/ChatListPage";
 import ChatPage from "../Chat/chatPage";
 import { ShowAllUser } from "../../hooks/usechat.hooks";
 import { CallProvider } from "../../components/CallProvider/CallProvider";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import "./chatLayout.css";
 
 interface User {
@@ -37,7 +38,7 @@ const ChatLayout = () => {
             />
           ) : (
             <div className="right_side">
-              <img src="/WhatsApp.svg" alt="" />
+              <img src={chatsphereIcon} alt="" />
               <p>Select a chat to start messaging</p>
             </div>
           )}

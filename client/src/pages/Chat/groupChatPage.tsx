@@ -22,6 +22,7 @@ import { userChatListPresence } from "../../services/user.presence.service";
 import { PollMessage } from "../../components/Poll/PollMessage";
 import { CreatePollModal } from "../../components/Poll/CreatePollMode";
 import { FooterEmoji } from "../../components/FooterEmoji/FooterEmoji";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import {
     Phone,
     Video,
@@ -667,7 +668,7 @@ export function GroupChat() {
             <div className="group-chat-area">
                 {!selectedGroup ? (
                     <div className="whatsapp-screen">
-                        <img src="/WhatsApp.svg" alt="WhatsApp" />
+                         <img src={chatsphereIcon} alt="ChatSphere" />
                         <p className="empty-chat-hint">Select a group to start messaging</p>
                     </div>
                 ) : (

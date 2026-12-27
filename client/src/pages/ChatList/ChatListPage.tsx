@@ -490,7 +490,6 @@ const ChatListPage = ({ selectedUser, setSelectedUser }: Props) => {
             onClick={() => navigate("/")}
             aria-label="Go to home"
           >
-            <img src="/WhatsApp.svg" alt="" className="chatPage__brandLogo" />
           </button>
 
           <div className="chatPage__headerRight">

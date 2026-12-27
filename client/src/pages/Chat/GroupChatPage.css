@@ -233,22 +233,23 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   background: var(--gc-surface-alt);
   border-bottom: 6px solid #00a884;
 }
 
 .group-chat .whatsapp-screen img {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  opacity: 0.45;
+  width: 180px;
+  max-width: 60%;
+  height: auto;
+  opacity: 1;
 }
 
 .group-chat .empty-chat-hint {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--gc-text-muted);
 }
+
 
 /* ================= CHAT SCREEN & HEADER ================= */
 .group-chat .chat-screen {

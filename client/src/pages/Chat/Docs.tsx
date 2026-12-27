@@ -6,6 +6,7 @@ import type { DocsItem } from "../../hooks/use.docs.hooks";
 import { CreateDocsPanel } from "./DocsPanel";
 import { DocsEditor } from "./DocsEditor";
 import { socket } from "../../utils/socket";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import "./Docs.css";
 
 export function Docs() {
@@ -200,7 +201,7 @@ export function Docs() {
                     />
                 ) : (
                     <div className="docs-placeholder">
-                        <img src="/WhatsApp.svg" alt="WhatsApp" className="docs-placeholder-logo" />
+                        <img src={chatsphereIcon} alt="ChatSphere" className="docs-placeholder-logo" />
                         <p>
                             {selectedId && !docsLoaded && "Opening document..."}
                             {selectedId && docsLoaded && "Document not found or you don't have access."}

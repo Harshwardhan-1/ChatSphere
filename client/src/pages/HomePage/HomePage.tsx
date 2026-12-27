@@ -3,10 +3,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import InteractiveRobot from "../../components/HomePageAnimation/animation";
 import ThemeToggle from "../../components/ThemeToggle/ThemeToggle";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import "./HomePage.css";
-
-const LOGO_URL =
-  "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg";
 
 const FEATURES: { icon: ReactNode; title: string; text: string }[] = [
   {
@@ -189,7 +187,7 @@ const HomePage = () => {
   if (checking) {
     return (
       <div className="wp-splash" role="status" aria-live="polite">
-        <img src={LOGO_URL} alt="WhatsApp" className="wp-splash__logo" />
+        <img src={chatsphereIcon} alt="ChatSphere" className="wp-splash__logo" />
         <span className="wp-splash__bar" aria-hidden="true">
           <span />
         </span>
@@ -202,7 +200,7 @@ const HomePage = () => {
     <div className="wp-home">
       <header className="wp-home__header wp-container">
         <div className="wp-home__brand">
-          <img src={LOGO_URL} alt="" className="wp-home__brand-logo" />
+          <img src={chatsphereIcon} alt="" className="wp-home__brand-logo" />
           <span className="wp-home__brand-name">ChatSphere</span>
         </div>
         <div className="wp-home__actions">

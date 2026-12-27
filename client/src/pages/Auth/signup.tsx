@@ -4,6 +4,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { showApiError } from "../../utils/showApiError";
 import ThemeToggle from "../../components/ThemeToggle/ThemeToggle";
 import { authService } from "../../services/auth.service";
+import chatsphereIcon from "../../../../assets/screenshot/chatsphere.svg";
 import "./Auth.css";
 import axiosInstance from "../../services/axiosInstance";
 
@@ -243,7 +244,7 @@ const RegisterPage = () => {
     <div className="wp-auth">
       <header className="wp-auth__header wp-container">
         <Link to="/" className="wp-auth__brand">
-          <img src="/WhatsApp.svg" alt="" className="wp-auth__brand-logo" />
+          <img src={chatsphereIcon} alt="" className="wp-auth__brand-logo" />
           <span>ChatSphere</span>
         </Link>
         <ThemeToggle />
